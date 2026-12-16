@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewogen cijfer en N-term: korte reken-gids</title>
+<meta name="description" content="Bereken een gewogen gemiddelde, begrijp de N-term en controleer met een uitgewerkt voorbeeld welk cijfer je nodig hebt.">
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:820px;margin:0 auto;padding:28px 20px;line-height:1.65;color:#17202a}h1{line-height:1.15}.card{background:#f2f7f4;border:1px solid #cfe0d5;border-radius:14px;padding:18px}label{display:block;margin:12px 0 4px}input{width:100%;padding:10px;font-size:1rem;box-sizing:border-box}button{margin-top:16px;padding:11px 18px;border:0;border-radius:9px;background:#176b4d;color:white;font-weight:700;cursor:pointer}#uitkomst{font-size:1.25rem;font-weight:750}a{color:#0b5cad}</style>
+</head>
+<body>
+<main>
+<h1>Gewogen cijfer en N-term, zonder omweg</h1>
+<p>Een toetscijfer hangt zelden alleen af van het aantal goede antwoorden. Bij een gewogen gemiddelde telt een zwaardere toets vaker mee. Vermenigvuldig elk cijfer met zijn weging, tel die uitkomsten op en deel door de totale weging. Een 7,0 met weging 2 en een 8,0 met weging 1 geven dus (14 + 8) / 3 = 7,3, afgerond op één decimaal.</p>
+<h2>Van punten naar een cijfer met N-term</h2>
+<p>Voor veel examens wordt eerst gekeken welk deel van de punten je hebt behaald. De veelgebruikte vuistregel is: <strong>cijfer = 9 × (behaalde punten / maximale punten) + N-term</strong>. De N-term corrigeert voor de moeilijkheid van het examen. Bij 45 van de 72 punten en een N-term van 1,4 krijg je 9 × 45/72 + 1,4 = 7,0. Scholen kunnen afronden of begrenzen volgens hun eigen regels, dus gebruik dit als controle en niet als officiële uitslag.</p>
+<section class="card" aria-labelledby="rekenkop">
+<h2 id="rekenkop">Probeer het zelf</h2>
+<label for="punten">Behaalde punten</label><input id="punten" type="number" min="0" step="any" value="45">
+<label for="max">Maximale punten</label><input id="max" type="number" min="1" step="any" value="72">
+<label for="nterm">N-term</label><input id="nterm" type="number" step="any" value="1.4">
+<button type="button" onclick="bereken()">Bereken mijn cijfer</button>
+<p id="uitkomst" aria-live="polite"></p>
+</section>
+<h2>Welk cijfer heb je nog nodig?</h2>
+<p>Reken terug vanaf je doel. Wil je gemiddeld een 7,0 staan, heb je nu een gewogen totaal van 20,0 over weging 3 en komt er nog een toets met weging 2, dan heb je in totaal 35,0 nodig. Er ontbreekt 15,0 over weging 2: je volgende cijfer moet dus minimaal 7,5 zijn. Zo zie je meteen of een doel haalbaar is of dat je eerder moet bijsturen.</p>
+<p>Wil je meer varianten naast elkaar zetten, zoals punten, procenten en een gewenst eindcijfer? Dan is <a href="https://berekenmijncijfer.nl/">BerekenMijnCijfer</a> een handige vervolgstap om je eigen cijfers rustig te controleren.</p>
+<p><small>Deze onafhankelijke mini-gids legt de rekenmethode uit. Controleer altijd het programma van toetsing en afsluiting van je school voor de definitieve weging en afronding.</small></p>
+</main>
+<script>
+function bereken(){var p=parseFloat(document.getElementById('punten').value),m=parseFloat(document.getElementById('max').value),n=parseFloat(document.getElementById('nterm').value),u=document.getElementById('uitkomst');if(!(m>0)||isNaN(p)||isNaN(n)){u.textContent='Vul geldige getallen in.';return;}var c=9*(p/m)+n;c=Math.max(1,Math.min(10,c));u.textContent='Je cijfer is ongeveer '+c.toFixed(1).replace('.',',')+'.';}
+bereken();
+</script>
+</body>
+</html>
